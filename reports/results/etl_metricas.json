@@ -1,0 +1,169 @@
+{
+  "generado_utc": "2026-11-26T15:44:01.537759+00:00",
+  "tao": {
+    "E1_lectura": {
+      "archivos": [
+        "elnino.csv"
+      ],
+      "filas": 178080,
+      "columnas": [
+        "Observation",
+        "Year",
+        "Month",
+        "Day",
+        "Date",
+        "Latitude",
+        "Longitude",
+        "Zonal Winds",
+        "Meridional Winds",
+        "Humidity",
+        "Air Temp",
+        "Sea Surface Temp",
+        "archivo"
+      ]
+    },
+    "E2_tipos": {
+      "fallos_conversion": {
+        "obs_original": 0,
+        "anio_2d": 0,
+        "mes_original": 0,
+        "dia_original": 0,
+        "fecha_original": 0,
+        "lat": 0,
+        "lon": 0,
+        "viento_zonal": 0,
+        "viento_meridional": 0,
+        "humedad": 0,
+        "temp_aire": 0,
+        "sst": 0
+      },
+      "ausentes_en_origen": {
+        "obs_original": 0,
+        "anio_2d": 0,
+        "mes_original": 0,
+        "dia_original": 0,
+        "fecha_original": 0,
+        "lat": 0,
+        "lon": 0,
+        "viento_zonal": 25163,
+        "viento_meridional": 25162,
+        "humedad": 65761,
+        "temp_aire": 18237,
+        "sst": 17007
+      }
+    },
+    "E3_normalizacion": {
+      "fechas_invalidas": 0,
+      "fechas_inconsistentes_vs_Date": 0,
+      "ubicaciones_invalidas": 0,
+      "rango_fechas": [
+        "1980-03-07 00:00:00",
+        "1998-06-23 00:00:00"
+      ]
+    },
+    "E4_calidad": {
+      "fuera_rango_a_nulo": {
+        "viento_zonal": 0,
+        "viento_meridional": 0,
+        "humedad": 0,
+        "temp_aire": 0,
+        "sst": 0
+      },
+      "nulos_tras_calidad": {
+        "viento_zonal": 25163,
+        "viento_meridional": 25162,
+        "humedad": 65761,
+        "temp_aire": 18237,
+        "sst": 17007
+      }
+    },
+    "E5_dedup": {
+      "filas_antes": 178080,
+      "obs_id_distintos": 178080,
+      "filas_despues": 178080,
+      "duplicados_eliminados": 0,
+      "verificacion": true
+    },
+    "E7_escritura": {
+      "ruta": "data/curated/tao",
+      "filas_escritas": 178080,
+      "particiones_anio": 19,
+      "boyas": 67,
+      "obs_fuera_posicion_nominal": 7421
+    }
+  },
+  "ersst": {
+    "E1_lectura_global": {
+      "archivos": 562,
+      "celdas_oceanicas_leidas": 6175256,
+      "celdas_oceanicas_manifiesto": 6175256,
+      "concilia": true
+    },
+    "E1_lectura_kaggle": {
+      "archivos": [
+        "ERSST_Brazil.csv",
+        "ERSST_South_America.csv"
+      ],
+      "columnas": [
+        "time",
+        "lat",
+        "lon",
+        "sst",
+        "archivo"
+      ],
+      "filas": 1947472
+    },
+    "E2_tipos_kaggle": {
+      "fallos_conversion": {
+        "lat": 0,
+        "lon": 0,
+        "sst": 0
+      },
+      "sst_ausente_en_origen": 0,
+      "filas_sin_fecha": 0,
+      "filas_relleno_descartadas": 0
+    },
+    "E3_normalizacion": {
+      "rango_lon_original_por_fuente": {
+        "ersst_global": [
+          0.0,
+          358.0
+        ],
+        "ersst_kaggle_brazil": [
+          286.0,
+          326.0
+        ],
+        "ersst_kaggle_south_america": [
+          270.0,
+          330.0
+        ]
+      },
+      "fechas_inconsistentes": 0,
+      "ubicaciones_invalidas": 0,
+      "rango_lon_normalizado": [
+        -180.0,
+        178.0
+      ]
+    },
+    "E4_calidad": {
+      "sst_fuera_rango_a_nulo": 0
+    },
+    "E5_dedup": {
+      "filas_antes": 8122728,
+      "obs_id_distintos": 8122728,
+      "filas_despues": 8122728,
+      "duplicados_eliminados": 0,
+      "verificacion": true
+    },
+    "E7_escritura": {
+      "ruta": "data/curated/ersst",
+      "filas_por_fuente": {
+        "ersst_global": 6175256,
+        "ersst_kaggle_south_america": 1668967,
+        "ersst_kaggle_brazil": 278505
+      },
+      "filas_escritas": 8122728,
+      "particiones_fuente_anio": 391
+    }
+  }
+}

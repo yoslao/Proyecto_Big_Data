@@ -1,0 +1,7 @@
+pyspark==3.5.3
+pyarrow==17.0.0
+pandas==2.2.3
+numpy==1.26.4
+netCDF4==1.7.2
+pymongo==4.10.1
+matplotlib==3.9.2

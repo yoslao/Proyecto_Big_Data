@@ -1,0 +1,30 @@
+{
+  "generado_utc": "2026-11-26T15:44:14.151650+00:00",
+  "trabajo3_enso_nino34": {
+    "meses": 562,
+    "meses_con_oni": 560,
+    "por_fase": {
+      "Neutral": 271,
+      "La Nina": 145,
+      "El Nino": 146
+    },
+    "rango": [
+      "1980-01-01 00:00:00",
+      "2026-10-01 00:00:00"
+    ],
+    "celdas_nino34_por_mes": [
+      130,
+      130
+    ]
+  },
+  "trabajo1_agg_tao_mensual": {
+    "grupos_boya_mes": 5932,
+    "boyas": 67,
+    "obs_agregadas": 178080
+  },
+  "trabajo2_agg_ersst_fase": {
+    "grupos_celda_fase_periodo": 164820,
+    "celdas": 10988,
+    "meses_celda_agregados": 6175256
+  }
+}

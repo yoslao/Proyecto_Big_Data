@@ -1,0 +1,63 @@
+# Infraestructura Fase 3: MongoDB replica set (3 nodos) + nodo de procesamiento Spark.
+name: enso-bigdata
+
+x-mongo: &mongo
+  image: mongo:7.0.14
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.75", "--oplogSize", "2048"]
+  networks: [enso]
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+    interval: 10s
+    timeout: 5s
+    retries: 10
+
+services:
+  mongo1:
+    <<: *mongo
+    container_name: mongo1
+    hostname: mongo1
+    ports: ["27017:27017"]
+    volumes: ["mongo1:/data/db", "./src/mongo:/consultas:ro"]
+  mongo2:
+    <<: *mongo
+    container_name: mongo2
+    hostname: mongo2
+    volumes: ["mongo2:/data/db", "./src/mongo:/consultas:ro"]
+  mongo3:
+    <<: *mongo
+    container_name: mongo3
+    hostname: mongo3
+    volumes: ["mongo3:/data/db", "./src/mongo:/consultas:ro"]
+
+  # Inicializa el replica set una sola vez (idempotente).
+  mongo-init:
+    image: mongo:7.0.14
+    container_name: mongo-init
+    networks: [enso]
+    depends_on:
+      mongo1: {condition: service_healthy}
+      mongo2: {condition: service_healthy}
+      mongo3: {condition: service_healthy}
+    volumes: ["./docker/mongo:/scripts:ro"]
+    entrypoint: ["mongosh", "--host", "mongo1:27017", "--quiet", "/scripts/init-replica.js"]
+    restart: "no"
+
+  spark:
+    build: ./docker/spark
+    container_name: spark
+    hostname: spark
+    networks: [enso]
+    volumes: [".:/proyecto"]
+    environment:
+      MONGO_URI: "mongodb://mongo1:27017,mongo2:27017,mongo3:27017/?replicaSet=rs0"
+      SPARK_DRIVER_MEMORY: "3g"
+    depends_on: [mongo-init]
+
+networks:
+  enso: {}
+
+volumes:
+  mongo1: {}
+  mongo2: {}
+  mongo3: {}

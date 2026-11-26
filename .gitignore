@@ -1,0 +1,20 @@
+# Datos: no se versionan (volumen ~360 MB). Se reproducen con la descarga + carga manual.
+datasets_subidos/*.csv
+data/landing/**/*.nc
+data/landing/**/*.part
+data/landing/ersst_global/_descarga_log.json
+data/raw/
+data/curated/
+data/aggregated/
+data/reference/
+reports/results/c9/
+logs/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.claude/
+.env

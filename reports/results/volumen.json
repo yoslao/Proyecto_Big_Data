@@ -1,0 +1,39 @@
+{
+  "metodologia": "Suma de os.path.getsize() de cada archivo copiado a data/raw/ (bytes reales en disco del contenido, verificado por SHA-256 igual al origen). MB = 10^6 bytes (SI); MiB = 2^20 bytes se reporta como referencia. Filas CSV contadas con csv.reader (sin encabezado); celdas oceanicas NetCDF = celdas de la variable sst sin _FillValue (mascara netCDF4).",
+  "por_zona": {
+    "tao": {
+      "archivos": 1,
+      "bytes": 10068291,
+      "filas_o_celdas": 178080,
+      "celdas_relleno_descartadas": 0,
+      "MB": 10.068,
+      "MiB": 9.602
+    },
+    "ersst_kaggle": {
+      "archivos": 2,
+      "bytes": 71337479,
+      "filas_o_celdas": 1947472,
+      "celdas_relleno_descartadas": 0,
+      "MB": 71.337,
+      "MiB": 68.033
+    },
+    "ersst_global": {
+      "archivos": 562,
+      "bytes": 83327826,
+      "filas_o_celdas": 6175256,
+      "celdas_relleno_descartadas": 2827984,
+      "MB": 83.328,
+      "MiB": 79.468
+    }
+  },
+  "total_archivos": 565,
+  "total_bytes": 164733596,
+  "total_MB": 164.734,
+  "total_MiB": 157.102,
+  "rango_requerido_MB": [
+    100,
+    500
+  ],
+  "cumple_requisito": true,
+  "medido_utc": "2026-11-26T15:26:05.332872+00:00"
+}
