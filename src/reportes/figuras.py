@@ -175,8 +175,45 @@ def f6_boya():
     guardar(fig, "F6_boya_vs_ersst.png")
 
 
+def f7_mapa_fase():
+    """Anomalia media de SST por celda en El Nino y La Nina (Trabajo 2), Pacifico tropical y Sudamerica."""
+    a = pd.read_parquet(os.path.join(AGG, "agg_ersst_fase"),
+                        columns=["celda_id", "fase", "lat", "lon", "n_meses", "anom_prom"])
+    a = a[a.anom_prom.notna()]
+    a["w"] = a.anom_prom * a.n_meses
+    g = a.groupby(["fase", "celda_id"]).agg(lat=("lat", "first"), lon=("lon", "first"),
+                                             w=("w", "sum"), n=("n_meses", "sum")).reset_index()
+    g["anom"] = g.w / g.n
+    g = g[(g.lon >= -180) & (g.lon <= -30) & (g.lat >= -60) & (g.lat <= 30)]
+    fig, axs = plt.subplots(1, 2, figsize=(14, 5.6), sharey=True)
+    lim = 1.5
+    lats = np.arange(-60, 32, 2.0)
+    lons = np.arange(-180, -28, 2.0)
+    for ax, fase in zip(axs, ("El Nino", "La Nina")):
+        d = g[g.fase == fase]
+        grid = np.full((len(lats), len(lons)), np.nan)
+        for la, lo, v in zip(d.lat, d.lon, d.anom):
+            i, j = int(round((la + 60) / 2)), int(round((lo + 180) / 2))
+            if 0 <= i < len(lats) and 0 <= j < len(lons):
+                grid[i, j] = v
+        sc = ax.pcolormesh(np.append(lons, lons[-1] + 2) - 1, np.append(lats, lats[-1] + 2) - 1,
+                           np.ma.masked_invalid(grid), cmap="RdBu_r", vmin=-lim, vmax=lim, shading="flat")
+        ax.set_facecolor("#E9E6DF")  # tierra / sin dato
+        ax.add_patch(plt.Rectangle((-170, -5), 50, 10, fill=False, edgecolor=TEXTO, linewidth=1.2))
+        ax.text(-169, 6, "Nino 3.4", fontsize=9, color=TEXTO)
+        ax.set_title(f"{fase} ({int(d.n.max())} meses)")
+        ax.set_xlabel("Longitud (°)")
+        ax.set_xlim(-182, -28)
+        ax.set_ylim(-62, 32)
+    axs[0].set_ylabel("Latitud (°)")
+    fig.colorbar(sc, ax=axs, label="Anomalia media de SST (°C, base 1991-2020)", shrink=0.9)
+    fig.suptitle("Trabajo 2: anomalia media por celda ERSST 2°x2° y fase ENSO, 1980-2026", x=0.01, y=1.0,
+                 ha="left", fontweight="bold", color=TEXTO)
+    guardar(fig, "F7_anomalia_por_fase.png")
+
+
 if __name__ == "__main__":
-    for f in (f1_volumen, f2_f3_kaggle, f4_oni, f5_oni_cpc, f6_boya):
+    for f in (f1_volumen, f2_f3_kaggle, f4_oni, f5_oni_cpc, f6_boya, f7_mapa_fase):
         try:
             f()
         except FileNotFoundError as e:

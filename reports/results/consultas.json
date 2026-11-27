@@ -1,0 +1,1349 @@
+{
+ "ejecutado_utc": {
+  "$date": "2026-11-26T19:06:14.300Z"
+ },
+ "read_preference": "secondaryPreferred",
+ "primario": "mongo1:27017",
+ "consultas": [
+  {
+   "id": "Q1",
+   "titulo": "Serie temporal mensual de la boya 0N110W (1997-1998)",
+   "coleccion": "obs_tao",
+   "pipeline": [
+    {
+     "$match": {
+      "meta.boya_id": "0N110W",
+      "fecha": {
+       "$gte": {
+        "$date": "1997-01-01T00:00:00Z"
+       },
+       "$lt": {
+        "$date": "1999-01-01T00:00:00Z"
+       }
+      }
+     }
+    },
+    {
+     "$group": {
+      "_id": {
+       "$dateTrunc": {
+        "date": "$fecha",
+        "unit": "month",
+        "timezone": "UTC"
+       }
+      },
+      "dias": {
+       "$sum": 1
+      },
+      "sst": {
+       "$avg": "$sst"
+      },
+      "temp_aire": {
+       "$avg": "$temp_aire"
+      },
+      "viento_zonal": {
+       "$avg": "$viento_zonal"
+      },
+      "humedad": {
+       "$avg": "$humedad"
+      },
+      "dias_sin_sst": {
+       "$sum": {
+        "$cond": [
+         {
+          "$in": [
+           "sst",
+           "$faltantes"
+          ]
+         },
+         1,
+         0
+        ]
+       }
+      }
+     }
+    },
+    {
+     "$sort": {
+      "_id": 1
+     }
+    },
+    {
+     "$project": {
+      "_id": 0,
+      "mes": {
+       "$dateToString": {
+        "date": "$_id",
+        "format": "%Y-%m"
+       }
+      },
+      "dias": 1,
+      "dias_sin_sst": 1,
+      "sst": {
+       "$round": [
+        "$sst",
+        2
+       ]
+      },
+      "temp_aire": {
+       "$round": [
+        "$temp_aire",
+        2
+       ]
+      },
+      "viento_zonal": {
+       "$round": [
+        "$viento_zonal",
+        2
+       ]
+      },
+      "humedad": {
+       "$round": [
+        "$humedad",
+        1
+       ]
+      }
+     }
+    }
+   ],
+   "ms": 42,
+   "servido_por": "mongo2:27017",
+   "n_resultados": 17,
+   "resultado": [
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-01",
+     "sst": 23.49,
+     "temp_aire": 23.04,
+     "viento_zonal": -3.07,
+     "humedad": 84
+    },
+    {
+     "dias": 28,
+     "dias_sin_sst": 0,
+     "mes": "1997-02",
+     "sst": 24.83,
+     "temp_aire": 24.2,
+     "viento_zonal": -3.21,
+     "humedad": 86.8
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-03",
+     "sst": 26.68,
+     "temp_aire": 25.99,
+     "viento_zonal": -1.55,
+     "humedad": 84
+    },
+    {
+     "dias": 30,
+     "dias_sin_sst": 0,
+     "mes": "1997-04",
+     "sst": 26.73,
+     "temp_aire": 26.18,
+     "viento_zonal": -1.94,
+     "humedad": 83.9
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-05",
+     "sst": 27.46,
+     "temp_aire": 26.98,
+     "viento_zonal": null,
+     "humedad": 83
+    },
+    {
+     "dias": 30,
+     "dias_sin_sst": 0,
+     "mes": "1997-06",
+     "sst": 27.13,
+     "temp_aire": 26.73,
+     "viento_zonal": null,
+     "humedad": 79.2
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-07",
+     "sst": 27.46,
+     "temp_aire": 26.92,
+     "viento_zonal": null,
+     "humedad": 79.7
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 1,
+     "mes": "1997-08",
+     "sst": 27.12,
+     "temp_aire": 26.44,
+     "viento_zonal": -4.99,
+     "humedad": 81.6
+    },
+    {
+     "dias": 30,
+     "dias_sin_sst": 0,
+     "mes": "1997-09",
+     "sst": 27.29,
+     "temp_aire": 26.55,
+     "viento_zonal": -4.78,
+     "humedad": 79.9
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-10",
+     "sst": 27.73,
+     "temp_aire": 26.89,
+     "viento_zonal": -5.16,
+     "humedad": 80
+    },
+    {
+     "dias": 30,
+     "dias_sin_sst": 1,
+     "mes": "1997-11",
+     "sst": 28.11,
+     "temp_aire": 27.21,
+     "viento_zonal": -3.73,
+     "humedad": 79.5
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1997-12",
+     "sst": 28.58,
+     "temp_aire": 27.09,
+     "viento_zonal": -3.03,
+     "humedad": 85.7
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 0,
+     "mes": "1998-01",
+     "sst": 28.93,
+     "temp_aire": 27.6,
+     "viento_zonal": -2.55,
+     "humedad": 88.2
+    },
+    {
+     "dias": 28,
+     "dias_sin_sst": 0,
+     "mes": "1998-02",
+     "sst": 29.29,
+     "temp_aire": null,
+     "viento_zonal": 0.07,
+     "humedad": 89.2
+    },
+    {
+     "dias": 31,
+     "dias_sin_sst": 2,
+     "mes": "1998-03",
+     "sst": 29.63,
+     "temp_aire": 28.33,
+     "viento_zonal": 0.43,
+     "humedad": 84.6
+    },
+    {
+     "dias": 30,
+     "dias_sin_sst": 0,
+     "mes": "1998-04",
+     "sst": 29.56,
+     "temp_aire": 28.61,
+     "viento_zonal": 1.86,
+     "humedad": 84.1
+    },
+    {
+     "dias": 3,
+     "dias_sin_sst": 0,
+     "mes": "1998-05",
+     "sst": 29.58,
+     "temp_aire": 28.62,
+     "viento_zonal": 0.07,
+     "humedad": 83.6
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "titulo": "Boya 0N110W vs celda ERSST 2x2 correspondiente (1997-1998)",
+   "coleccion": "agg_tao_mensual",
+   "pipeline": [
+    {
+     "$match": {
+      "boya_id": "0N110W",
+      "fecha": {
+       "$gte": {
+        "$date": "1997-01-01T00:00:00Z"
+       },
+       "$lt": {
+        "$date": "1999-01-01T00:00:00Z"
+       }
+      },
+      "variables.sst.prom": {
+       "$exists": true
+      }
+     }
+    },
+    {
+     "$lookup": {
+      "from": "sst_ersst",
+      "let": {
+       "c": "$celda_ersst",
+       "f": "$fecha"
+      },
+      "as": "ersst",
+      "pipeline": [
+       {
+        "$match": {
+         "meta.fuente": "ersst_global",
+         "$expr": {
+          "$and": [
+           {
+            "$eq": [
+             "$meta.celda_id",
+             "$$c"
+            ]
+           },
+           {
+            "$eq": [
+             "$fecha",
+             "$$f"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "$project": {
+         "_id": 0,
+         "sst": 1,
+         "anomalia": 1
+        }
+       }
+      ]
+     }
+    },
+    {
+     "$unwind": "$ersst"
+    },
+    {
+     "$project": {
+      "_id": 0,
+      "mes": {
+       "$dateToString": {
+        "date": "$fecha",
+        "format": "%Y-%m"
+       }
+      },
+      "celda": "$celda_ersst",
+      "fase": 1,
+      "sst_boya": {
+       "$round": [
+        "$variables.sst.prom",
+        2
+       ]
+      },
+      "sst_ersst": {
+       "$round": [
+        "$ersst.sst",
+        2
+       ]
+      },
+      "diferencia": {
+       "$round": [
+        {
+         "$subtract": [
+          "$variables.sst.prom",
+          "$ersst.sst"
+         ]
+        },
+        2
+       ]
+      },
+      "anomalia_ersst": {
+       "$round": [
+        "$ersst.anomalia",
+        2
+       ]
+      }
+     }
+    },
+    {
+     "$sort": {
+      "mes": 1
+     }
+    }
+   ],
+   "ms": 24319,
+   "servido_por": "mongo3:27017",
+   "n_resultados": 17,
+   "resultado": [
+    {
+     "fase": "Neutral",
+     "mes": "1997-01",
+     "celda": "0_-110",
+     "sst_boya": 23.49,
+     "sst_ersst": 23.57,
+     "diferencia": -0.08,
+     "anomalia_ersst": -1
+    },
+    {
+     "fase": "Neutral",
+     "mes": "1997-02",
+     "celda": "0_-110",
+     "sst_boya": 24.83,
+     "sst_ersst": 25.12,
+     "diferencia": -0.29,
+     "anomalia_ersst": -0.72
+    },
+    {
+     "fase": "Neutral",
+     "mes": "1997-03",
+     "celda": "0_-110",
+     "sst_boya": 26.68,
+     "sst_ersst": 26.5,
+     "diferencia": 0.19,
+     "anomalia_ersst": -0.3
+    },
+    {
+     "fase": "Neutral",
+     "mes": "1997-04",
+     "celda": "0_-110",
+     "sst_boya": 26.73,
+     "sst_ersst": 26.94,
+     "diferencia": -0.21,
+     "anomalia_ersst": -0.11
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-05",
+     "celda": "0_-110",
+     "sst_boya": 27.46,
+     "sst_ersst": 27.13,
+     "diferencia": 0.32,
+     "anomalia_ersst": 0.8
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-06",
+     "celda": "0_-110",
+     "sst_boya": 27.14,
+     "sst_ersst": 27.48,
+     "diferencia": -0.34,
+     "anomalia_ersst": 1.95
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-07",
+     "celda": "0_-110",
+     "sst_boya": 27.46,
+     "sst_ersst": 27.12,
+     "diferencia": 0.34,
+     "anomalia_ersst": 2.67
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-08",
+     "celda": "0_-110",
+     "sst_boya": 27.12,
+     "sst_ersst": 26.93,
+     "diferencia": 0.2,
+     "anomalia_ersst": 3.45
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-09",
+     "celda": "0_-110",
+     "sst_boya": 27.29,
+     "sst_ersst": 26.96,
+     "diferencia": 0.34,
+     "anomalia_ersst": 3.77
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-10",
+     "celda": "0_-110",
+     "sst_boya": 27.73,
+     "sst_ersst": 27.41,
+     "diferencia": 0.32,
+     "anomalia_ersst": 4.1
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-11",
+     "celda": "0_-110",
+     "sst_boya": 28.11,
+     "sst_ersst": 27.76,
+     "diferencia": 0.35,
+     "anomalia_ersst": 4.26
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1997-12",
+     "celda": "0_-110",
+     "sst_boya": 28.58,
+     "sst_ersst": 28.16,
+     "diferencia": 0.42,
+     "anomalia_ersst": 4.43
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1998-01",
+     "celda": "0_-110",
+     "sst_boya": 28.93,
+     "sst_ersst": 28.47,
+     "diferencia": 0.47,
+     "anomalia_ersst": 3.89
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1998-02",
+     "celda": "0_-110",
+     "sst_boya": 29.29,
+     "sst_ersst": 28.9,
+     "diferencia": 0.4,
+     "anomalia_ersst": 3.05
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1998-03",
+     "celda": "0_-110",
+     "sst_boya": 29.63,
+     "sst_ersst": 29.19,
+     "diferencia": 0.44,
+     "anomalia_ersst": 2.39
+    },
+    {
+     "fase": "El Nino",
+     "mes": "1998-04",
+     "celda": "0_-110",
+     "sst_boya": 29.56,
+     "sst_ersst": 29.43,
+     "diferencia": 0.13,
+     "anomalia_ersst": 2.38
+    },
+    {
+     "fase": "Neutral",
+     "mes": "1998-05",
+     "celda": "0_-110",
+     "sst_boya": 29.58,
+     "sst_ersst": 28.43,
+     "diferencia": 1.15,
+     "anomalia_ersst": 2.09
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "titulo": "Costa de Peru ($geoWithin): anomalia SST por fase ENSO, 1980-2026",
+   "coleccion": "sst_ersst",
+   "pipeline": [
+    {
+     "$match": {
+      "meta.fuente": "ersst_global",
+      "fecha": {
+       "$gte": {
+        "$date": "1980-01-01T00:00:00Z"
+       }
+      },
+      "ubicacion": {
+       "$geoWithin": {
+        "$geometry": {
+         "type": "Polygon",
+         "coordinates": [
+          [
+           [
+            -86,
+            -2
+           ],
+           [
+            -79,
+            -2
+           ],
+           [
+            -69,
+            -19
+           ],
+           [
+            -76,
+            -19
+           ],
+           [
+            -86,
+            -2
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "$lookup": {
+      "from": "enso_nino34",
+      "localField": "fecha",
+      "foreignField": "fecha",
+      "as": "e"
+     }
+    },
+    {
+     "$unwind": "$e"
+    },
+    {
+     "$group": {
+      "_id": "$e.fase",
+      "celdas": {
+       "$addToSet": "$meta.celda_id"
+      },
+      "n": {
+       "$sum": 1
+      },
+      "sst_prom": {
+       "$avg": "$sst"
+      },
+      "anomalia_prom": {
+       "$avg": "$anomalia"
+      },
+      "anomalia_max": {
+       "$max": "$anomalia"
+      },
+      "anomalia_min": {
+       "$min": "$anomalia"
+      }
+     }
+    },
+    {
+     "$project": {
+      "_id": 0,
+      "fase": "$_id",
+      "n_celda_mes": "$n",
+      "celdas": {
+       "$size": "$celdas"
+      },
+      "sst_prom": {
+       "$round": [
+        "$sst_prom",
+        2
+       ]
+      },
+      "anomalia_prom": {
+       "$round": [
+        "$anomalia_prom",
+        3
+       ]
+      },
+      "anomalia_max": {
+       "$round": [
+        "$anomalia_max",
+        2
+       ]
+      },
+      "anomalia_min": {
+       "$round": [
+        "$anomalia_min",
+        2
+       ]
+      }
+     }
+    },
+    {
+     "$sort": {
+      "anomalia_prom": -1
+     }
+    }
+   ],
+   "ms": 9531,
+   "servido_por": "mongo3:27017",
+   "n_resultados": 3,
+   "resultado": [
+    {
+     "fase": "El Nino",
+     "n_celda_mes": 3066,
+     "celdas": 21,
+     "sst_prom": 21.54,
+     "anomalia_prom": 1.035,
+     "anomalia_max": 6.46,
+     "anomalia_min": -1.93
+    },
+    {
+     "fase": "Neutral",
+     "n_celda_mes": 5691,
+     "celdas": 21,
+     "sst_prom": 20.31,
+     "anomalia_prom": -0.12,
+     "anomalia_max": 6.52,
+     "anomalia_min": -2.96
+    },
+    {
+     "fase": "La Nina",
+     "n_celda_mes": 3045,
+     "celdas": 21,
+     "sst_prom": 19.91,
+     "anomalia_prom": -0.623,
+     "anomalia_max": 1.72,
+     "anomalia_min": -2.92
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "titulo": "Meses por fase ENSO y decada (ONI, regla de 5 temporadas)",
+   "coleccion": "enso_nino34",
+   "pipeline": [
+    {
+     "$match": {
+      "oni": {
+       "$exists": true
+      }
+     }
+    },
+    {
+     "$group": {
+      "_id": {
+       "decada": "$decada",
+       "fase": "$fase"
+      },
+      "meses": {
+       "$sum": 1
+      },
+      "oni_prom": {
+       "$avg": "$oni"
+      },
+      "oni_max": {
+       "$max": "$oni"
+      },
+      "oni_min": {
+       "$min": "$oni"
+      }
+     }
+    },
+    {
+     "$group": {
+      "_id": "$_id.decada",
+      "fases": {
+       "$push": {
+        "k": "$_id.fase",
+        "v": "$meses"
+       }
+      },
+      "oni_max": {
+       "$max": "$oni_max"
+      },
+      "oni_min": {
+       "$min": "$oni_min"
+      }
+     }
+    },
+    {
+     "$project": {
+      "_id": 0,
+      "decada": "$_id",
+      "oni_max": 1,
+      "oni_min": 1,
+      "meses": {
+       "$arrayToObject": "$fases"
+      }
+     }
+    },
+    {
+     "$sort": {
+      "decada": 1
+     }
+    }
+   ],
+   "ms": 23,
+   "servido_por": "mongo2:27017",
+   "n_resultados": 5,
+   "resultado": [
+    {
+     "oni_max": 2.17,
+     "oni_min": -1.98,
+     "decada": 1980,
+     "meses": {
+      "El Nino": 31,
+      "Neutral": 55,
+      "La Nina": 33
+     }
+    },
+    {
+     "oni_max": 2.4,
+     "oni_min": -1.66,
+     "decada": 1990,
+     "meses": {
+      "El Nino": 32,
+      "Neutral": 62,
+      "La Nina": 26
+     }
+    },
+    {
+     "oni_max": 1.56,
+     "oni_min": -1.66,
+     "decada": 2000,
+     "meses": {
+      "La Nina": 36,
+      "Neutral": 58,
+      "El Nino": 26
+     }
+    },
+    {
+     "oni_max": 2.75,
+     "oni_min": -1.64,
+     "decada": 2010,
+     "meses": {
+      "Neutral": 61,
+      "La Nina": 24,
+      "El Nino": 35
+     }
+    },
+    {
+     "oni_max": 2.92,
+     "oni_min": -1.2,
+     "decada": 2020,
+     "meses": {
+      "La Nina": 26,
+      "Neutral": 33,
+      "El Nino": 22
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "titulo": "Variables TAO por fase ENSO (1980-1998, ponderado por n)",
+   "coleccion": "agg_tao_mensual",
+   "pipeline": [
+    {
+     "$match": {
+      "fase": {
+       "$exists": true
+      }
+     }
+    },
+    {
+     "$group": {
+      "_id": "$fase",
+      "boya_meses": {
+       "$sum": 1
+      },
+      "sst_s": {
+       "$sum": {
+        "$multiply": [
+         {
+          "$ifNull": [
+           "$variables.sst.prom",
+           0
+          ]
+         },
+         {
+          "$ifNull": [
+           "$variables.sst.n",
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "sst_n": {
+       "$sum": {
+        "$ifNull": [
+         "$variables.sst.n",
+         0
+        ]
+       }
+      },
+      "temp_aire_s": {
+       "$sum": {
+        "$multiply": [
+         {
+          "$ifNull": [
+           "$variables.temp_aire.prom",
+           0
+          ]
+         },
+         {
+          "$ifNull": [
+           "$variables.temp_aire.n",
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "temp_aire_n": {
+       "$sum": {
+        "$ifNull": [
+         "$variables.temp_aire.n",
+         0
+        ]
+       }
+      },
+      "viento_zonal_s": {
+       "$sum": {
+        "$multiply": [
+         {
+          "$ifNull": [
+           "$variables.viento_zonal.prom",
+           0
+          ]
+         },
+         {
+          "$ifNull": [
+           "$variables.viento_zonal.n",
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "viento_zonal_n": {
+       "$sum": {
+        "$ifNull": [
+         "$variables.viento_zonal.n",
+         0
+        ]
+       }
+      },
+      "viento_meridional_s": {
+       "$sum": {
+        "$multiply": [
+         {
+          "$ifNull": [
+           "$variables.viento_meridional.prom",
+           0
+          ]
+         },
+         {
+          "$ifNull": [
+           "$variables.viento_meridional.n",
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "viento_meridional_n": {
+       "$sum": {
+        "$ifNull": [
+         "$variables.viento_meridional.n",
+         0
+        ]
+       }
+      },
+      "humedad_s": {
+       "$sum": {
+        "$multiply": [
+         {
+          "$ifNull": [
+           "$variables.humedad.prom",
+           0
+          ]
+         },
+         {
+          "$ifNull": [
+           "$variables.humedad.n",
+           0
+          ]
+         }
+        ]
+       }
+      },
+      "humedad_n": {
+       "$sum": {
+        "$ifNull": [
+         "$variables.humedad.n",
+         0
+        ]
+       }
+      }
+     }
+    },
+    {
+     "$project": {
+      "_id": 0,
+      "fase": "$_id",
+      "boya_meses": 1,
+      "sst": {
+       "$cond": [
+        {
+         "$gt": [
+          "$sst_n",
+          0
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$divide": [
+            "$sst_s",
+            "$sst_n"
+           ]
+          },
+          3
+         ]
+        },
+        null
+       ]
+      },
+      "n_sst": "$sst_n",
+      "temp_aire": {
+       "$cond": [
+        {
+         "$gt": [
+          "$temp_aire_n",
+          0
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$divide": [
+            "$temp_aire_s",
+            "$temp_aire_n"
+           ]
+          },
+          3
+         ]
+        },
+        null
+       ]
+      },
+      "n_temp_aire": "$temp_aire_n",
+      "viento_zonal": {
+       "$cond": [
+        {
+         "$gt": [
+          "$viento_zonal_n",
+          0
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$divide": [
+            "$viento_zonal_s",
+            "$viento_zonal_n"
+           ]
+          },
+          3
+         ]
+        },
+        null
+       ]
+      },
+      "n_viento_zonal": "$viento_zonal_n",
+      "viento_meridional": {
+       "$cond": [
+        {
+         "$gt": [
+          "$viento_meridional_n",
+          0
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$divide": [
+            "$viento_meridional_s",
+            "$viento_meridional_n"
+           ]
+          },
+          3
+         ]
+        },
+        null
+       ]
+      },
+      "n_viento_meridional": "$viento_meridional_n",
+      "humedad": {
+       "$cond": [
+        {
+         "$gt": [
+          "$humedad_n",
+          0
+         ]
+        },
+        {
+         "$round": [
+          {
+           "$divide": [
+            "$humedad_s",
+            "$humedad_n"
+           ]
+          },
+          3
+         ]
+        },
+        null
+       ]
+      },
+      "n_humedad": "$humedad_n"
+     }
+    },
+    {
+     "$sort": {
+      "fase": 1
+     }
+    }
+   ],
+   "ms": 55,
+   "servido_por": "mongo3:27017",
+   "n_resultados": 3,
+   "resultado": [
+    {
+     "boya_meses": 1852,
+     "fase": "El Nino",
+     "sst": 28.271,
+     "n_sst": 50408,
+     "temp_aire": 27.386,
+     "n_temp_aire": 50415,
+     "viento_zonal": -2.558,
+     "n_viento_zonal": 47870,
+     "viento_meridional": 0.165,
+     "n_viento_meridional": 47870,
+     "humedad": 80.982,
+     "n_humedad": 36786
+    },
+    {
+     "boya_meses": 833,
+     "fase": "La Nina",
+     "sst": 26.63,
+     "n_sst": 21936,
+     "temp_aire": 25.937,
+     "n_temp_aire": 21667,
+     "viento_zonal": -4.247,
+     "n_viento_zonal": 21091,
+     "viento_meridional": 0.386,
+     "n_viento_meridional": 21092,
+     "humedad": 81.257,
+     "n_humedad": 12236
+    },
+    {
+     "boya_meses": 3247,
+     "fase": "Neutral",
+     "sst": 27.668,
+     "n_sst": 88729,
+     "temp_aire": 26.836,
+     "n_temp_aire": 87761,
+     "viento_zonal": -3.494,
+     "n_viento_zonal": 83956,
+     "viento_meridional": 0.264,
+     "n_viento_meridional": 83956,
+     "humedad": 81.381,
+     "n_humedad": 63297
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "titulo": "Vista aplanada v_tao_enso_plano (muestra: boya 0N110W, 1997)",
+   "coleccion": "v_tao_enso_plano",
+   "pipeline": [
+    {
+     "$match": {
+      "boya_id": "0N110W",
+      "fecha": {
+       "$gte": {
+        "$date": "1997-01-01T00:00:00Z"
+       },
+       "$lt": {
+        "$date": "1998-01-01T00:00:00Z"
+       }
+      }
+     }
+    },
+    {
+     "$sort": {
+      "fecha": 1
+     }
+    }
+   ],
+   "ms": 13,
+   "servido_por": "mongo2:27017",
+   "n_resultados": 12,
+   "resultado": [
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-01-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "Neutral",
+     "oni": -0.5,
+     "lon": -110.01677419354841,
+     "lat": 0.0770967741935484,
+     "sst": 23.49451612903226,
+     "temp_aire": 23.03774193548387,
+     "viento_zonal": -3.0677419354838706,
+     "humedad": 84.02580645161291
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-02-01T00:00:00Z"
+     },
+     "n_obs": 28,
+     "fase": "Neutral",
+     "oni": -0.36,
+     "lon": -110.00214285714286,
+     "lat": 0.0657142857142857,
+     "sst": 24.82892857142857,
+     "temp_aire": 24.19666666666667,
+     "viento_zonal": -3.2111111111111112,
+     "humedad": 86.76666666666665
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-03-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "Neutral",
+     "oni": -0.1,
+     "lon": -109.97387096774193,
+     "lat": 0.006451612903225806,
+     "sst": 26.68290322580645,
+     "temp_aire": 25.99193548387097,
+     "viento_zonal": -1.5548387096774192,
+     "humedad": 84.04193548387097
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-04-01T00:00:00Z"
+     },
+     "n_obs": 30,
+     "fase": "Neutral",
+     "oni": 0.28,
+     "lon": -109.96266666666665,
+     "lat": -0.029999999999999995,
+     "sst": 26.728333333333335,
+     "temp_aire": 26.181333333333324,
+     "viento_zonal": -1.9428571428571428,
+     "humedad": 83.85333333333335
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-05-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "El Nino",
+     "oni": 0.75,
+     "lon": -109.92935483870968,
+     "lat": -0.06645161290322582,
+     "sst": 27.457741935483877,
+     "temp_aire": 26.977096774193555,
+     "humedad": 83.03225806451611
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-06-01T00:00:00Z"
+     },
+     "n_obs": 30,
+     "fase": "El Nino",
+     "oni": 1.22,
+     "lon": -109.92766666666668,
+     "lat": -0.06733333333333333,
+     "sst": 27.135,
+     "temp_aire": 26.73466666666667,
+     "humedad": 79.17
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-07-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "El Nino",
+     "oni": 1.6,
+     "lon": -109.93354838709676,
+     "lat": -0.06580645161290323,
+     "sst": 27.46064516129032,
+     "temp_aire": 26.921935483870964,
+     "humedad": 79.71935483870968
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-08-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "El Nino",
+     "oni": 1.9,
+     "lon": -109.96,
+     "lat": -0.02645161290322581,
+     "sst": 27.125,
+     "temp_aire": 26.443333333333335,
+     "viento_zonal": -4.991666666666667,
+     "humedad": 81.62000000000002
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-09-01T00:00:00Z"
+     },
+     "n_obs": 30,
+     "fase": "El Nino",
+     "oni": 2.14,
+     "lon": -109.979,
+     "lat": 0.028666666666666667,
+     "sst": 27.291333333333334,
+     "temp_aire": 26.553333333333335,
+     "viento_zonal": -4.776666666666668,
+     "humedad": 79.89
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-10-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "El Nino",
+     "oni": 2.33,
+     "lon": -109.98258064516129,
+     "lat": 0.0267741935483871,
+     "sst": 27.73,
+     "temp_aire": 26.89354838709677,
+     "viento_zonal": -5.164516129032258,
+     "humedad": 79.95806451612903
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-11-01T00:00:00Z"
+     },
+     "n_obs": 30,
+     "fase": "El Nino",
+     "oni": 2.4,
+     "lon": -109.97933333333333,
+     "lat": 0.029666666666666668,
+     "sst": 28.107931034482764,
+     "temp_aire": 27.213448275862067,
+     "viento_zonal": -3.7275862068965524,
+     "humedad": 79.47931034482758
+    },
+    {
+     "boya_id": "0N110W",
+     "fecha": {
+      "$date": "1997-12-01T00:00:00Z"
+     },
+     "n_obs": 31,
+     "fase": "El Nino",
+     "oni": 2.39,
+     "lon": -109.98741935483874,
+     "lat": 0.027096774193548393,
+     "sst": 28.577096774193553,
+     "temp_aire": 27.094516129032264,
+     "viento_zonal": -3.032258064516129,
+     "humedad": 85.68064516129031
+    }
+   ],
+   "total_filas_vista": 5932
+  }
+ ]
+}

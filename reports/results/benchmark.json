@@ -1,0 +1,51 @@
+{
+  "generado_utc": "2026-11-26T19:13:18.344987+00:00",
+  "consulta": "SST media por decada, fuente ersst_global (1980-2026)",
+  "mongodb_s": [
+    7.54,
+    32.57
+  ],
+  "spark_parquet_s": 4.49,
+  "spark_cache_s": 0.61,
+  "filas": 6175256,
+  "resultado": [
+    {
+      "decada": 1980,
+      "sst_spark": 13.7189,
+      "sst_mongo": 13.7189,
+      "n_spark": 1318560,
+      "n_mongo": 1318560
+    },
+    {
+      "decada": 1990,
+      "sst_spark": 13.7811,
+      "sst_mongo": 13.7811,
+      "n_spark": 1318560,
+      "n_mongo": 1318560
+    },
+    {
+      "decada": 2000,
+      "sst_spark": 13.8815,
+      "sst_mongo": 13.8815,
+      "n_spark": 1318560,
+      "n_mongo": 1318560
+    },
+    {
+      "decada": 2010,
+      "sst_spark": 14.0395,
+      "sst_mongo": 14.0395,
+      "n_spark": 1318560,
+      "n_mongo": 1318560
+    },
+    {
+      "decada": 2020,
+      "sst_spark": 14.2142,
+      "sst_mongo": 14.2142,
+      "n_spark": 901016,
+      "n_mongo": 901016
+    }
+  ],
+  "coinciden": true,
+  "mongo_vs_spark_parquet": 1.68,
+  "mongo_vs_spark_cache": 12.36
+}

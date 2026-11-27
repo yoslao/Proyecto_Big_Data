@@ -1,0 +1,7 @@
+{"ejecutado_utc": "2026-11-26T19:18:37Z",
+ "A_cae_primario": {"primario_detenido": "mongo1", "nuevo_primario": "mongo2", "segundos_eleccion": 7.3,
+                    "escritura_majority_2_de_3": "ACEPTADA", "lecturas_ok": "4/4"},
+ "B_minoria": {"nodo_vivo": "mongo3", "estado": "SECONDARY", "escritura_majority": "RECHAZADA: NotWritablePrimary", "lectura": "491ms n=5795"},
+ "C_recuperacion": {"segundos_hasta_1P_2S": 21.8, "primario_final": "mongo1",
+                    "docs_obs_tao_mas_sst_ersst_por_nodo": {"mongo1": 8300808, "mongo2": 8300808, "mongo3": 8300808}},
+ "config": {"electionTimeoutMillis": 30000, "heartbeatTimeoutSecs": 30, "nota": "3 nodos en un mismo host Docker"}}

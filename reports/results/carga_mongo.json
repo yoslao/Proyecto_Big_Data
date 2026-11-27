@@ -1,0 +1,85 @@
+{
+  "colecciones": {
+    "lotes_ingesta": {
+      "documentos": 53
+    },
+    "enso_nino34": {
+      "lotes": 1,
+      "docs_esperados": 562,
+      "docs_en_mongo": 562,
+      "borrados_previos": 0,
+      "lotes_con_diferencia": {},
+      "segundos": 1.9,
+      "docs_por_segundo": 291.4
+    },
+    "agg_tao_mensual": {
+      "lotes": 1,
+      "docs_esperados": 5932,
+      "docs_en_mongo": 5932,
+      "borrados_previos": 0,
+      "lotes_con_diferencia": {},
+      "segundos": 1.1,
+      "docs_por_segundo": 5619.2
+    },
+    "agg_ersst_fase": {
+      "lotes": 1,
+      "docs_esperados": 164820,
+      "docs_en_mongo": 164820,
+      "borrados_previos": 0,
+      "lotes_con_diferencia": {},
+      "segundos": 5.6,
+      "docs_por_segundo": 29664.5
+    },
+    "obs_tao": {
+      "lotes": 1,
+      "docs_esperados": 178080,
+      "docs_en_mongo": 178080,
+      "borrados_previos": 178080,
+      "lotes_con_diferencia": {},
+      "segundos": 156.8,
+      "docs_por_segundo": 1136.0
+    },
+    "sst_ersst": {
+      "lotes": 49,
+      "docs_esperados": 8122728,
+      "docs_en_mongo": 8122728,
+      "borrados_previos": 4340448,
+      "lotes_con_diferencia": {},
+      "segundos": 3342.2,
+      "docs_por_segundo": 2430.4
+    }
+  },
+  "inicio_utc": "2026-11-26T19:03:33.630251+00:00",
+  "write_concern": "majority (j:true)",
+  "read_concern": "majority",
+  "fin_utc": "2026-11-26T19:05:34.818031+00:00",
+  "nota": "obs_tao y sst_ersst: resultados de la carga del 2026-11-26 16:07-17:06 UTC (logs/carga.log)",
+  "idempotencia": {
+    "obs_tao": {
+      "lotes": 1,
+      "docs_esperados": 178080,
+      "docs_en_mongo": 178080,
+      "borrados_previos": 178080,
+      "lotes_con_diferencia": {},
+      "segundos": 33.1,
+      "docs_por_segundo": 5386.7
+    },
+    "sst_ersst": {
+      "lotes": 1,
+      "docs_esperados": 131856,
+      "docs_en_mongo": 131856,
+      "borrados_previos": 131856,
+      "lotes_con_diferencia": {},
+      "segundos": 47.8,
+      "docs_por_segundo": 2757.3
+    },
+    "lotes_reprocesados": [
+      "tao:elnino",
+      "ersst_global:1997"
+    ],
+    "total_docs_despues": {
+      "obs_tao": 178080,
+      "sst_ersst": 8122728
+    }
+  }
+}
